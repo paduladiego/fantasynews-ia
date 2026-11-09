@@ -1,0 +1,25 @@
+# Dependências
+/node_modules
+/.pnp
+.pnp.js
+
+# Build e ambiente de produção do Next.js
+/.next/
+/out/
+/00_Dist/
+
+# Logs de depuração
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Variáveis locais de ambiente
+.env*.local
+
+# IDEs e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
