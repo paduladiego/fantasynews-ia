@@ -78,3 +78,24 @@ p {
   color: #94a3b8;
 }
 
+/* 
+ * Destaque de métrica do TabNews
+ */
+.tabnews-highlight {
+  margin-top: 24px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px dashed rgba(56, 189, 248, 0.25);
+  padding: 10px 16px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.tabnews-highlight strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+

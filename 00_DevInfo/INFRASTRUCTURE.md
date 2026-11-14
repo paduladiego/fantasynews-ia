@@ -15,9 +15,12 @@
 - **Princípios**: Separação estrita de responsabilidades, minimalismo estrutural e convenções oficiais do Next.js.
 
 ## 3. Persistência e Integrações
-- *Fase Atual*: Landing page estática "Em Breve" (sem banco de dados ou APIs externas acopladas).
+- **API Externa TabNews**: Consumo do endpoint público `/api/v1/contents` com extração do cabeçalho `x-pagination-total-rows` para contagem dinâmica em Server Component.
+- **Animações**: `react-confetti` integrado via carregamento dinâmico no cliente sem SSR.
+- **Ferramental e MCP**: Suporte e conexão com o MCP do Chrome DevTools (executando via Puppeteer em modo headless) para visualizações visuais, auditoria de performance e monitoramento contínuo.
 
 ## 4. Histórico de Decisões Técnicas
 - **Migração HTML/CSS -> Next.js 16**: Portabilidade do layout original estático para uma base escalável moderna.
 - **Adoção de JavaScript Puro**: Optado por remover a sobrecarga de build do TypeScript nesta etapa inicial a pedido do usuário.
+- **Integração com Chrome DevTools MCP**: Decisão de habilitar capacidades headless de inspeção de layout e monitoramento para agentes e automações.
 
