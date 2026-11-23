@@ -1,0 +1,8 @@
+.next
+out
+build
+00_Dist
+node_modules
+package-lock.json
+.agents
+skills-lock.json

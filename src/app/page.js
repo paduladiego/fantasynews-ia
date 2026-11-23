@@ -66,7 +66,8 @@ async function TabNewsMetric() {
 
   return (
     <p className="tabnews-highlight">
-      Será tão grande quanto os <strong>{totalContents}</strong> postagens do TabNews.
+      Será tão grande quanto os <strong>{totalContents}</strong> postagens do
+      TabNews.
     </p>
   );
 }
@@ -89,7 +90,8 @@ export default function HomePage() {
           <div className="badge">Fantasy News IA</div>
           <h1>EM BREVE</h1>
           <p>
-            Estamos neste exato momento reconstruindo o FantasyNews. Um lugar na internet para quem de consumir conteúdos com valor e criatividade.
+            Estamos neste exato momento reconstruindo o FantasyNews. Um lugar na
+            internet para quem de consumir conteúdos com valor e criatividade.
           </p>
           <Suspense fallback={tabNewsFallback}>
             <TabNewsMetric />

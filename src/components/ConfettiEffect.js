@@ -82,11 +82,7 @@ export default function ConfettiEffect() {
     setIsCompleted(true);
   }, []);
 
-  if (
-    isCompleted ||
-    viewportSize.width === 0 ||
-    viewportSize.height === 0
-  ) {
+  if (isCompleted || viewportSize.width === 0 || viewportSize.height === 0) {
     return null;
   }
 

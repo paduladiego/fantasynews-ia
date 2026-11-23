@@ -13,6 +13,9 @@
   - `components/` - Componentes reutilizáveis da interface.
     - `ConfettiEffect.js` - Componente cliente de efeito visual com `react-confetti`.
 - `.gitignore` - Regras de exclusão do Git (`node_modules`, builds `.next`, etc.).
+- `.prettierignore` - Arquivos e diretórios ignorados pelo formatador Prettier.
+- `.prettierrc` - Regras de formatação de código do Prettier.
+- `eslint.config.mjs` - Configuração oficial do ESLint (Flat Config) com regras Core Web Vitals do Next.js.
 - `jsconfig.json` - Configurações de resolução de módulos e aliases de importação (`@/*`).
 - `next.config.mjs` - Arquivo de configuração base do Next.js.
 - `package.json` - Manifesto oficial de dependências e scripts do projeto.

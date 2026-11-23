@@ -9,7 +9,8 @@ const inter = Inter({
 
 export const metadata = {
   title: 'Fantasy News IA - Em Breve',
-  description: 'Inteligência artificial aplicada a notícias, análises e estratégias de fantasy game.',
+  description:
+    'Inteligência artificial aplicada a notícias, análises e estratégias de fantasy game.',
 };
 
 /**
@@ -28,4 +29,3 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-
