@@ -24,3 +24,7 @@ npm run lint
 npm run build
 npm run start
 ```
+
+## Hook de Pre-commit (Husky + lint-staged)
+
+Ao executar `npm install`, o script `prepare` habilita automaticamente os hooks do Git configurados em `.husky/pre-commit`. A cada `git commit`, o `lint-staged` executa o ESLint e o Prettier (`--check`) apenas nos arquivos em _stage_, bloqueando o commit caso existam erros de lint ou de formatação.

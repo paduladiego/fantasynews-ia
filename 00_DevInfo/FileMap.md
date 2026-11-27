@@ -13,6 +13,8 @@
   - `components/` - Componentes reutilizáveis da interface.
     - `ConfettiEffect.js` - Componente cliente de efeito visual com `react-confetti`.
 - `.gitignore` - Regras de exclusão do Git (`node_modules`, builds `.next`, etc.).
+- `.husky/` - Hooks do Git gerenciados pelo Husky.
+  - `pre-commit` - Script executado antes de cada commit para rodar `npx lint-staged`.
 - `.prettierignore` - Arquivos e diretórios ignorados pelo formatador Prettier.
 - `.prettierrc` - Regras de formatação de código do Prettier.
 - `eslint.config.mjs` - Configuração oficial do ESLint (Flat Config) com regras Core Web Vitals do Next.js.

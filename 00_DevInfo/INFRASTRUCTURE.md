@@ -26,11 +26,13 @@
 
 - **Linter**: ESLint (Flat Config em `eslint.config.mjs`) com `eslint-config-next/core-web-vitals` integrado ao `eslint-config-prettier`.
 - **Formatador**: Prettier configurado via `.prettierrc` e `.prettierignore`.
-- **Comandos de Desenvolvimento e Qualidade** *(definidos em `package.json`)*:
+- **Git Hooks (`pre-commit`)**: Husky (`^9.1.7`) em `.husky/pre-commit` executando `npx lint-staged` (`^17.6.2`), validando arquivos em _stage_ com ESLint (`eslint --no-warn-ignored`) e Prettier (`prettier --check`).
+- **Comandos de Desenvolvimento e Qualidade** _(definidos em `package.json`)_:
   - `npm run dev` — Inicia o servidor de desenvolvimento (`http://localhost:3000`).
   - `npm run format` — Formata os arquivos do projeto com Prettier (`prettier --write .`).
   - `npm run format:check` — Verifica a formatação sem modificar arquivos (`prettier --check .`).
   - `npm run lint` — Executa a análise estática do ESLint (`eslint .`).
+  - `npm run prepare` — Habilita os hooks do Git via Husky (`husky`), executado automaticamente após `npm install`.
   - `npm run build` — Gera o build de produção do Next.js.
   - `npm run start` — Inicia o servidor de produção após o build.
 
@@ -40,3 +42,4 @@
 - **Adoção de JavaScript Puro**: Optado por remover a sobrecarga de build do TypeScript nesta etapa inicial a pedido do usuário.
 - **Integração com Chrome DevTools MCP**: Decisão de habilitar capacidades headless de inspeção de layout e monitoramento para agentes e automações.
 - **Padronização ESLint + Prettier**: Configuração oficial do Next.js 16 (Flat Config) integrada ao Prettier para validação contínua antes de commits.
+- **Pre-commit com Husky v9 + lint-staged v17**: Adoção em modo de validação (`eslint --no-warn-ignored` e `prettier --check`) nos arquivos em _stage_ para garantir qualidade de código e formatação antes de cada commit.
