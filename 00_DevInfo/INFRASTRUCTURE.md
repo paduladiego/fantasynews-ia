@@ -27,6 +27,7 @@
 - **Linter**: ESLint (Flat Config em `eslint.config.mjs`) com `eslint-config-next/core-web-vitals` integrado ao `eslint-config-prettier`.
 - **Formatador**: Prettier configurado via `.prettierrc` e `.prettierignore`.
 - **Git Hooks (`pre-commit`)**: Husky (`^9.1.7`) em `.husky/pre-commit` executando `npx lint-staged` (`^17.6.2`), validando arquivos em _stage_ com ESLint (`eslint --no-warn-ignored`) e Prettier (`prettier --check`).
+- **CI (GitHub Actions)**: Workflow `.github/workflows/lint.yml` disparado em `pull_request` usando `actions/checkout@v7` e `actions/setup-node@v7` para executar `npm run lint` e `npm run format:check`.
 - **Comandos de Desenvolvimento e Qualidade** _(definidos em `package.json`)_:
   - `npm run dev` — Inicia o servidor de desenvolvimento (`http://localhost:3000`).
   - `npm run format` — Formata os arquivos do projeto com Prettier (`prettier --write .`).

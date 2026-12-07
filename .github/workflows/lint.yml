@@ -1,0 +1,65 @@
+# Workflow de qualidade de código para validação de ESLint e Prettier em PRs
+name: Code Quality
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eslint:
+    name: ESLint
+    runs-on: ubuntu-latest
+
+    steps:
+      # Faz o checkout do código da branch do Pull Request
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Configura o Node.js (LTS) com cache nativo do npm
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # Instala dependências de forma determinística ignorando hooks do Husky
+      - name: Install dependencies
+        env:
+          HUSKY: 0
+        run: npm ci
+
+      # Executa análise estática com ESLint
+      - name: Run ESLint
+        run: npm run lint
+
+  prettier:
+    name: Prettier
+    runs-on: ubuntu-latest
+
+    steps:
+      # Faz o checkout do código da branch do Pull Request
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Configura o Node.js (LTS) com cache nativo do npm
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # Instala dependências de forma determinística ignorando hooks do Husky
+      - name: Install dependencies
+        env:
+          HUSKY: 0
+        run: npm ci
+
+      # Verifica formatação do código com Prettier sem alterar arquivos
+      - name: Run Prettier check
+        run: npm run format:check

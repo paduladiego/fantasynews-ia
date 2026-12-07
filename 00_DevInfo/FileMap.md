@@ -13,6 +13,9 @@
   - `components/` - Componentes reutilizáveis da interface.
     - `ConfettiEffect.js` - Componente cliente de efeito visual com `react-confetti`.
 - `.gitignore` - Regras de exclusão do Git (`node_modules`, builds `.next`, etc.).
+- `.github/` - Configurações e automações do GitHub.
+  - `workflows/` - Pipelines de CI/CD do GitHub Actions.
+    - `lint.yml` - Workflow de validação de ESLint e Prettier em Pull Requests.
 - `.husky/` - Hooks do Git gerenciados pelo Husky.
   - `pre-commit` - Script executado antes de cada commit para rodar `npx lint-staged`.
 - `.prettierignore` - Arquivos e diretórios ignorados pelo formatador Prettier.
