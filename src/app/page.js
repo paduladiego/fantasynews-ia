@@ -88,7 +88,7 @@ export default function HomePage() {
       <main className="container">
         <div className="content-card">
           <div className="badge">Fantasy News IA</div>
-          <h1>EM BREVE</h1>
+          <h1>HOME QUEBRADA DE PROPÓSITO</h1>
           <p>
             Estamos neste exato momento reconstruindo o FantasyNews. Um lugar na
             internet para quem de consumir conteúdos com valor e criatividade.

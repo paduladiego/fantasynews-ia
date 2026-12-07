@@ -12,10 +12,14 @@
     - `page.js` - Página principal ("Em Breve") com integração à API do TabNews e animação.
   - `components/` - Componentes reutilizáveis da interface.
     - `ConfettiEffect.js` - Componente cliente de efeito visual com `react-confetti`.
+- `tests/` - Testes automatizados da aplicação com Vitest.
+  - `setup/` - Módulos de preparação e teardown do ambiente de testes.
+    - `next-server.js` - `globalSetup` do Vitest que inicia e desliga o servidor Next.js de produção.
+  - `home.test.js` - Testes de integração HTTP da rota inicial (`/`) e rota inexistente (`404`).
 - `.gitignore` - Regras de exclusão do Git (`node_modules`, builds `.next`, etc.).
 - `.github/` - Configurações e automações do GitHub.
   - `workflows/` - Pipelines de CI/CD do GitHub Actions.
-    - `lint.yml` - Workflow de validação de ESLint e Prettier em Pull Requests.
+    - `lint.yml` - Workflow de CI para validação de ESLint, Prettier e testes (`npm test`) em Pull Requests.
 - `.husky/` - Hooks do Git gerenciados pelo Husky.
   - `pre-commit` - Script executado antes de cada commit para rodar `npx lint-staged`.
 - `.prettierignore` - Arquivos e diretórios ignorados pelo formatador Prettier.
@@ -26,3 +30,4 @@
 - `package.json` - Manifesto oficial de dependências e scripts do projeto.
 - `README.md` - Apresentação básica e contextualização do repositório.
 - `skills-lock.json` - Manifesto de bloqueio de versão e integridade (hash) das skills instaladas localmente no projeto.
+- `vitest.config.mjs` - Configuração do runner de testes Vitest e registro do `globalSetup`.
