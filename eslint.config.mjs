@@ -9,7 +9,14 @@ import eslintConfigPrettier from 'eslint-config-prettier';
 const eslintConfig = defineConfig([
   ...nextVitals,
   eslintConfigPrettier,
-  globalIgnores(['.next/**', 'out/**', 'build/**', '00_Dist/**']),
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'build/**',
+    '00_Dist/**',
+    '.agents/**',
+    '.claude/**',
+  ]),
 ]);
 
 export default eslintConfig;
