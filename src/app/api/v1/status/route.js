@@ -40,7 +40,7 @@ export async function GET() {
         updated_at: updatedAt,
         dependencies: {
           database: {
-            version: databaseStatus.version,
+            version: '18.0-errada',
             max_connections: databaseStatus.max_connections,
             opened_connections: databaseStatus.opened_connections,
           },

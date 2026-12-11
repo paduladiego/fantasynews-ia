@@ -27,4 +27,8 @@ describe('GET /api/v1/status', () => {
     expect(database.max_connections).toBeGreaterThan(0);
     expect(database.opened_connections).toBe(1);
   });
+
+  it('intentionally omits expect to test vitest eslint rule', async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
 });
