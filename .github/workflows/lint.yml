@@ -1,4 +1,4 @@
-# Workflow de qualidade de código para validação de ESLint e Prettier em PRs
+# Workflow de CI para validação de ESLint, Prettier e testes em Pull Requests
 name: Code Quality
 
 on:
@@ -63,3 +63,44 @@ jobs:
       # Verifica formatação do código com Prettier sem alterar arquivos
       - name: Run Prettier check
         run: npm run format:check
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:19.0-alpine
+        env:
+          POSTGRES_USER: local_user
+          POSTGRES_DB: local_db
+          POSTGRES_PASSWORD: local_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U local_user -d local_db"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      # Faz o checkout do código da branch do Pull Request
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Configura o Node.js (LTS) com cache nativo do npm
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # Instala dependências de forma determinística ignorando hooks do Husky
+      - name: Install dependencies
+        env:
+          HUSKY: 0
+        run: npm ci
+
+      # Executa build de produção e suíte E2E contra o PostgreSQL real
+      - name: Run E2E tests
+        run: npm test

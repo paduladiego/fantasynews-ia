@@ -2,16 +2,25 @@
 
 - `.agents/` - Customizações e extensões de agentes de IA no escopo do workspace.
   - `skills/vercel-react-best-practices/` - Diretrizes e regras de otimização de performance para React e Next.js (Vercel Engineering), incluindo `SKILL.md`, `AGENTS.md` e `rules/`.
+- `.env.development` - Variáveis de ambiente e credenciais locais do PostgreSQL de desenvolvimento.
 - `00_DevInfo/` - Documentação de contexto e governança arquitetural do projeto.
   - `INFRASTRUCTURE.md` - Referência estável de arquitetura, stack, camadas e histórico de decisões.
   - `FileMap.md` - Árvore de navegação e mapeamento de responsabilidades dos arquivos.
 - `src/` - Código-fonte da aplicação.
   - `app/` - Rotas, layouts e estilos do Next.js App Router.
+    - `api/v1/status/route.js` - Endpoint `GET /api/v1/status` com data/hora atual e métricas em tempo real do PostgreSQL.
     - `globals.css` - Estilos globais, resets e classes da landing page.
     - `layout.js` - Layout raiz com injeção de fontes e metadados base.
     - `page.js` - Página principal ("Em Breve") com integração à API do TabNews e animação.
   - `components/` - Componentes reutilizáveis da interface.
     - `ConfettiEffect.js` - Componente cliente de efeito visual com `react-confetti`.
+  - `infrastructure/` - Camada de infraestrutura e integrações externas.
+    - `database.js` - Cliente e executor de consultas SQL no PostgreSQL via `pg`.
+- `tests/` - Testes E2E da aplicação com Vitest contra servidor e banco reais.
+  - `api/v1/status.test.js` - Teste E2E da rota `GET /api/v1/status`.
+  - `setup/` - Módulos de preparação e teardown do ambiente de testes.
+    - `next-server.js` - `globalSetup` do Vitest que inicia e desliga o servidor Next.js de produção.
+  - `home.test.js` - Testes E2E HTTP da rota inicial (`/`) e rota inexistente (`404`).
 - `.gitignore` - Regras de exclusão do Git (`node_modules`, builds `.next`, etc.).
 - `.github/` - Configurações e automações do GitHub.
   - `workflows/` - Pipelines de CI/CD do GitHub Actions.
@@ -20,9 +29,12 @@
   - `pre-commit` - Script executado antes de cada commit para rodar `npx lint-staged`.
 - `.prettierignore` - Arquivos e diretórios ignorados pelo formatador Prettier.
 - `.prettierrc` - Regras de formatação de código do Prettier.
-- `eslint.config.mjs` - Configuração oficial do ESLint (Flat Config) com regras Core Web Vitals do Next.js.
+- `compose.yaml` - Definição do serviço Docker Compose para o banco de dados PostgreSQL 19.0 local.
+- `eslint.config.mjs` - Configuração oficial do ESLint (Flat Config) com regras Core Web Vitals do Next.js e plugin do Vitest para os testes.
 - `jsconfig.json` - Configurações de resolução de módulos e aliases de importação (`@/*`).
 - `next.config.mjs` - Arquivo de configuração base do Next.js.
 - `package.json` - Manifesto oficial de dependências e scripts do projeto.
 - `README.md` - Apresentação básica e contextualização do repositório.
+- `AGENTS.md` - Memória persistente e regras obrigatórias do projeto para agentes de IA.
 - `skills-lock.json` - Manifesto de bloqueio de versão e integridade (hash) das skills instaladas localmente no projeto.
+- `vitest.config.mjs` - Configuração do runner de testes Vitest e registro do `globalSetup`.
