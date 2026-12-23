@@ -21,6 +21,7 @@
 ## 3. Persistência e Integrações
 
 - **Banco de Dados Local (Docker)**: PostgreSQL 19.0 (`postgres:19.0-alpine`) orquestrado via `compose.yaml`, com credenciais locais em `.env.development`, volume persistente montado em `/var/lib/postgresql` e `healthcheck` nativo com `pg_isready`.
+- **Conexão PostgreSQL (Local / Preview Neon)**: `src/infrastructure/database.js` prioriza `DATABASE_URL` quando definida (com SSL automático para hosts remotos como o Neon no Preview da Vercel) e mantém fallback para credenciais separadas (`POSTGRES_*`) em desenvolvimento local.
 - **API Externa TabNews**: Consumo do endpoint público `/api/v1/contents` com extração do cabeçalho `x-pagination-total-rows` para contagem dinâmica em Server Component.
 - **Animações**: `react-confetti` integrado via carregamento dinâmico no cliente sem SSR.
 - **Ferramental e MCP**: Suporte e conexão com o MCP do Chrome DevTools (executando via Puppeteer em modo headless) para visualizações visuais, auditoria de performance e monitoramento contínuo.

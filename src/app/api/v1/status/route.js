@@ -10,7 +10,7 @@ const DATABASE_STATUS_QUERY = `
     (
       SELECT count(*)::int
       FROM pg_stat_activity
-      WHERE datname = $1
+      WHERE datname = current_database()
     ) AS opened_connections;
 `;
 
@@ -21,17 +21,13 @@ const DATABASE_STATUS_QUERY = `
  * Parâmetros: Nenhum.
  * Retorno: Promise<NextResponse> com status 200 e métricas do banco, ou 500 em caso de erro interno.
  * Efeitos colaterais: Executa consulta SQL de leitura no banco PostgreSQL via database.query.
- * Regras de negócio: Impede cache estático (force-dynamic e Cache-Control: no-store) e utiliza query parametrizada contra SQL Injection.
+ * Regras de negócio: Impede cache estático (force-dynamic e Cache-Control: no-store) e usa current_database() para compatibilidade com DATABASE_URL e credenciais separadas.
  */
 export async function GET() {
   try {
     const updatedAt = new Date().toISOString();
-    const databaseName = process.env.POSTGRES_DB;
 
-    const result = await database.query({
-      text: DATABASE_STATUS_QUERY,
-      values: [databaseName],
-    });
+    const result = await database.query(DATABASE_STATUS_QUERY);
 
     const databaseStatus = result.rows[0];
 
